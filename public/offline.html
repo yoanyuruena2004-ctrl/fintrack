@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0F0F1A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>FinTrack — Sin conexión</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f0f1a;
+        --card: #18182a;
+        --fg: #f7f7fa;
+        --muted: #9b9bae;
+        --primary: #6c63ff;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .card {
+        max-width: 360px;
+        width: 100%;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 32px 24px;
+        text-align: center;
+      }
+      .logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        background: var(--primary);
+        color: white;
+        font-size: 38px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        box-shadow: 0 8px 24px rgba(108, 99, 255, 0.35);
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 8px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+        margin: 0 0 24px;
+      }
+      button {
+        font-family: inherit;
+        background: var(--primary);
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        border: 0;
+        border-radius: 14px;
+        padding: 14px 24px;
+        width: 100%;
+        cursor: pointer;
+        transition: transform 0.1s ease, opacity 0.2s ease;
+      }
+      button:active {
+        transform: scale(0.97);
+        opacity: 0.9;
+      }
+      .status {
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ef4444;
+        margin-right: 6px;
+        vertical-align: middle;
+        animation: pulse 1.6s infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="logo">$</div>
+      <h1>Sin conexión</h1>
+      <p>
+        No pudimos conectarte ahora. Tus datos siguen guardados.
+        Conecta a internet y volvemos a sincronizar todo.
+      </p>
+      <button onclick="location.reload()">Reintentar</button>
+      <div class="status">
+        <span class="dot"></span> Esperando conexión…
+      </div>
+    </main>
+    <script>
+      // Auto-recargar en cuanto vuelva la red
+      window.addEventListener('online', () => location.reload())
+    </script>
+  </body>
+</html>
